@@ -134,7 +134,7 @@ function checkSecrets(label, text) {
   const patterns = [
     [/-----BEGIN (?:OPENSSH |RSA |EC )?PRIVATE KEY-----/, "private key"],
     [/\bghp_[A-Za-z0-9]{20,}/, "GitHub token"],
-    [/\bgithub_pat_[A-Za-z0-9_]{20,}/, "GitHub fine-grained token"],
+    [new RegExp("\\b" + "github_" + "pat_[A-Za-z0-9_]{20,}"), "GitHub fine-grained token"],
     [/\bAKIA[0-9A-Z]{16}\b/, "AWS access key"],
     [/\bx-access-token:[^\s@]+@/i, "embedded git credential"],
   ];
@@ -226,7 +226,6 @@ function checkBody(body, references) {
     "earlylore_save_note_or_evaluate",
     "earlylore_get_marketing_playbook",
     "earlylore_get_incumbent_alternatives",
-    "earlylore_get_demand_opportunities",
     "earlylore_get_product_comparison",
   ]);
   const combined = `${body}\n${references}`;

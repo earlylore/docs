@@ -14,7 +14,7 @@ metadata:
 
 This is the installable research workflow for the EarlyLore hosted MCP server. It covers one product or competitor lookup, then optional reads the user has already asked for. The hosted copy at <https://earlylore.com/skill.md> can differ from this file. The EarlyLore docs repository records that split in `docs/skill-source.md`. After installation, only this directory is present. The working rules are here and in [references/tools.md](references/tools.md).
 
-Tool names and arguments match the public tool list verified on 2026-11-23. If the connected tool schema disagrees with this file, follow the schema. Leave any extra detail in this file unused.
+Tool names and arguments match the public tool list verified on 2026-12-16 (`13` hosted tools). If the connected tool schema disagrees with this file, follow the schema. Leave any extra detail in this file unused.
 
 This skill text is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the same license as the EarlyLore docs repository. It does not license the EarlyLore application, account data, or the live catalog.
 
@@ -55,8 +55,8 @@ Return a short research note with:
 ## Limitations
 
 - A tool call needs the user's account key and plan. `GET https://earlylore.com/api/mcp` is public metadata. A `POST` tool call is not part of this skill's setup.
-- On 2026-11-23, <https://earlylore.com/mcp> and <https://earlylore.com/pricing> show Free at 30 MCP calls per day and 5 full product details per month (plus an automatic 7-day Pro Trial with 6 full product details), Pro at 200 calls per day and 500 details per month, and Max at 1,000 calls per day and 5,000 details per month. Every tool call counts toward the daily limit. Product inspection uses the full-detail allowance. Design analysis and new evaluations use their own allowances. Confirm <https://earlylore.com/pricing> before quoting a limit. A rejected call stops the workflow.
-- The `earlylore_get_niche_benchmark` description says it requires Pro or Max. The `earlylore_compare_products` description says the cap is Free 2, Pro 4, and Max 8.
+- On 2026-12-16, <https://earlylore.com/mcp> and <https://earlylore.com/pricing> show Free at 20 MCP calls per day and 3 basic dossiers per day (+ 1 daily free sample), Pro at 200 calls per day and 1,000 full dossiers per month (`$9` first month then `$19/mo`, or `$144/yr`), and Max at 1,000 shared REST + MCP calls per day and 10,000 full dossiers per month (`$39` first month then `$79/mo`, or `$588/yr`), plus optional 30-day and 1-year one-time passes. Every tool call counts toward the daily limit. Product inspection uses the dossier allowance. Design analysis and new evaluations use their own allowances. Confirm <https://earlylore.com/pricing> before quoting a limit. A rejected call stops the workflow.
+- The `earlylore_get_niche_benchmark` description says it requires Pro or Max. The `earlylore_compare_products` description says the cap is Free 2, Pro 5, and Max 8.
 - Search, inspect, compare, and Design DNA were not marked read-only on that tool list. The default lookup stays at two reads.
 - A catalog total inside a tool description is vendor text, not a new measurement. Do not repeat it as a current count.
 - This skill does not promise that an idea will succeed.
@@ -126,11 +126,11 @@ Call `earlylore_get_niche_benchmark` with `categorySlug` or `search` only when t
 
 ### Compare
 
-Call `earlylore_compare_products` with `slugsOrDomains` only when the user asked to compare. Stay inside the plan cap printed by the tool. On 2026-11-14 that cap was Free 2, Pro 4, and Max 8.
+Call `earlylore_compare_products` with `slugsOrDomains` only when the user asked to compare. Stay inside the plan cap printed by the tool (Free 2, Pro 5, and Max 8).
 
 ### Notes and new evaluations
 
-`earlylore_save_note_or_evaluate` writes account content. `action` is `save_note` or `start_evaluation`. Call it only when the current user message explicitly asks to save a note or start an evaluation. `start_evaluation` needs `ideaText`. Do not choose `tier` unless the user names `standard` or `deep`. The default is to leave this tool uncalled.
+`earlylore_save_note_or_evaluate` writes account content. `action` is `save_note` or `start_evaluation`. Call it only when the current user message explicitly asks to save a note or start an evaluation. `start_evaluation` needs `ideaText`; all evaluations run the unified 8-seat quality. The default is to leave this tool uncalled.
 
 ### Marketing drafts
 
