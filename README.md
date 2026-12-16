@@ -2,6 +2,11 @@
 
 # EarlyLore
 
+[![EarlyLore MCP connector](https://glama.ai/mcp/connectors/io.github.jiangqizheng/earlylore/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.jiangqizheng/earlylore)
+[![MCP Badge](https://lobehub.com/badge/mcp/earlylore-earlylore-mcp)](https://lobehub.com/mcp/earlylore-earlylore-mcp)
+[![MCPVault: claimed](https://mcpvault.io/badge/earlylore-mcp.svg)](https://mcpvault.io/servers/earlylore-mcp/health?utm_source=external_badge&utm_medium=referral&utm_campaign=mcp_health_report)
+[![Context7](https://img.shields.io/badge/Context7-indexed-0f766e)](https://context7.com/earlylore/docs)
+
 **[EarlyLore](https://earlylore.com/) is live in commercial production.** It is a product-discovery, idea-validation, and competitive-intelligence workspace used to validate a software idea against live products, pricing benchmarks, website traffic estimates, first-fold Design DNA, Official Brand Studios, and AI Product Breakdowns—and to bring that evidence into coding agents via the **Intel REST API v1** and the **13-tool Streamable HTTP MCP server**.
 
 Public pages were synced for this file on **2026-12-16**. The public changelog's latest dated entry is **v1.13 (2026-12-02)**, with live pricing updated on **2026-12-07** on [/pricing](https://earlylore.com/pricing).
